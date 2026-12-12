@@ -1,0 +1,85 @@
+{
+  "announce": {
+    "delivery": "Delivery across Morocco",
+    "cod": "Cash on delivery",
+    "handmade": "Handmade craftsmanship"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "contact": "Contact",
+    "all": "All products",
+    "menu": "Menu",
+    "search": "Search",
+    "account": "My account",
+    "cart": "Cart"
+  },
+  "common": {
+    "sale": "Sale",
+    "from": "From",
+    "reviews": "reviews",
+    "size": "Size",
+    "quantity": "Quantity",
+    "share": "Share",
+    "back": "Back",
+    "remove": "Remove",
+    "total": "Total",
+    "language": "Language",
+    "country": "Country/region",
+    "morocco": "Morocco",
+    "viewAll": "View all"
+  },
+  "home": {
+    "heroTitle": "The art of tea, Moroccan style",
+    "heroText": "Teapots, trays and accessories handcrafted by artisans.",
+    "heroButton": "Discover the collection",
+    "categories": "Categories",
+    "products": "Our products"
+  },
+  "shop": {
+    "title": "All products",
+    "filterAll": "All",
+    "empty": "No products found.",
+    "searchPlaceholder": "Search a product…"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "checkout": "Proceed to checkout",
+    "cod": "(Cash on delivery)",
+    "shipping": "Shipping calculated at checkout.",
+    "suggestions": "You may also like",
+    "notFound": "Product not found",
+    "added": "Added to cart"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkoutTitle": "Complete your order",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "city": "City",
+    "address": "Address",
+    "notes": "Notes (optional)",
+    "placeOrder": "Confirm order",
+    "codNote": "You pay in cash when you receive your order.",
+    "required": "This field is required.",
+    "orderIntro": "New order"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "A question? Write to us, we answer quickly.",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Your message",
+    "send": "Send",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "address_label": "Address",
+    "sent": "Thank you! Your message has been prepared."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "announce": {
+    "delivery": "Livraison partout au Maroc",
+    "cod": "Paiement à la livraison",
+    "handmade": "Artisanat fait main"
+  },
+  "nav": {
+    "home": "Accueil",
+    "categories": "Catégories",
+    "contact": "Contact",
+    "all": "Tous nos produits",
+    "menu": "Menu",
+    "search": "Rechercher",
+    "account": "Mon compte",
+    "cart": "Panier"
+  },
+  "common": {
+    "sale": "Promotion",
+    "from": "À partir de",
+    "reviews": "avis",
+    "size": "Taille",
+    "quantity": "Quantité",
+    "share": "Partager",
+    "back": "Retour",
+    "remove": "Retirer",
+    "total": "Total",
+    "language": "Langue",
+    "country": "Pays/région",
+    "morocco": "Maroc",
+    "viewAll": "Tout voir"
+  },
+  "home": {
+    "heroTitle": "L'art du thé, à la marocaine",
+    "heroText": "Théières, plateaux et accessoires façonnés à la main par des artisans.",
+    "heroButton": "Découvrir la collection",
+    "categories": "Catégories",
+    "products": "Nos produits"
+  },
+  "shop": {
+    "title": "Tous nos produits",
+    "filterAll": "Tous",
+    "empty": "Aucun produit trouvé.",
+    "searchPlaceholder": "Rechercher un produit…"
+  },
+  "product": {
+    "addToCart": "Ajouter au panier",
+    "checkout": "Passer au paiement",
+    "cod": "(À la livraison)",
+    "shipping": "Frais d'expédition calculés à l'étape de paiement.",
+    "suggestions": "Nos suggestions",
+    "notFound": "Produit introuvable",
+    "added": "Ajouté au panier"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "continue": "Continuer vos achats",
+    "subtotal": "Sous-total",
+    "checkoutTitle": "Finaliser la commande",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "city": "Ville",
+    "address": "Adresse",
+    "notes": "Remarques (facultatif)",
+    "placeOrder": "Confirmer la commande",
+    "codNote": "Vous payez en espèces à la réception de votre commande.",
+    "required": "Ce champ est obligatoire.",
+    "orderIntro": "Nouvelle commande"
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "intro": "Une question ? Écrivez-nous, nous vous répondons rapidement.",
+    "name": "Votre nom",
+    "email": "Votre e-mail",
+    "message": "Votre message",
+    "send": "Envoyer",
+    "email_label": "E-mail",
+    "phone_label": "Téléphone",
+    "address_label": "Adresse",
+    "sent": "Merci ! Votre message a bien été préparé."
+  },
+  "footer": {
+    "rights": "Tous droits réservés."
+  }
+}
