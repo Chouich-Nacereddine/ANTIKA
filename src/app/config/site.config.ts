@@ -51,8 +51,8 @@ export const SITE_CONFIG: SiteConfig = {
   currency: { code: 'MAD', symbol: 'dh', position: 'after' },
 
   theme: {
-    text: '#1f1f1f',
-    background: '#ffffff',
+    text: '#212529',
+    background: '#fff',
     accent: '#b08d57',
     button: '#000000',
     saleBadge: '#f1ede6',

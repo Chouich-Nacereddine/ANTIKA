@@ -4,15 +4,7 @@ import { I18n } from '../../core/i18n.service';
 
 @Component({
   selector: 'app-announcement',
-  template: `
-    @if (keys.length) {
-      <div class="announcement">
-        <button type="button" class="announcement__nav" (click)="go(-1)" [attr.aria-label]="'‹'">‹</button>
-        <p class="announcement__item">{{ i18n.t(keys[index()]) }}</p>
-        <button type="button" class="announcement__nav" (click)="go(1)" [attr.aria-label]="'›'">›</button>
-      </div>
-    }
-  `,
+  templateUrl: './announcement.component.html',
 })
 export class Announcement implements OnInit, OnDestroy {
   i18n = inject(I18n);

@@ -2,19 +2,14 @@ import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SITE_CONFIG } from './config/site.config';
-import { Announcement } from './components/announcement/announcement';
-import { Footer } from './components/footer/footer';
-import { Header } from './components/header/header';
+import { Announcement } from './components/announcement/announcement.component';
+import { Footer } from './components/footer/footer.component';
+import { Header } from './components/header/header.component';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Header, Footer, Announcement],
-  template: `
-    <app-announcement />
-    <app-header />
-    <router-outlet />
-    <app-footer />
-  `,
+  templateUrl: './app.component.html',
 })
 export class App {
   private doc = inject(DOCUMENT);

@@ -1,0 +1,11 @@
+@if (keys.length) {
+  <div class="announcement">
+    <button type="button" class="announcement__nav" (click)="go(-1)" [attr.aria-label]="'‹'">
+      ‹
+    </button>
+    <p class="announcement__item">{{ i18n.t(keys[index()]) }}</p>
+    <button type="button" class="announcement__nav" (click)="go(1)" [attr.aria-label]="'›'">
+      ›
+    </button>
+  </div>
+}
