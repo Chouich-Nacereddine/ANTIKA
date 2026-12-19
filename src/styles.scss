@@ -104,15 +104,21 @@ button {
 .button:hover {
   background: var(--c-text);
   color: var(--c-bg);
+  border: none;
 }
 .button--dark {
   background: var(--c-button);
   border-color: var(--c-button);
+  color: #3B2418;
+}
+
+.button--dark:hover {
+  background: #3B2418;
   color: #fff;
 }
-.button--dark:hover {
-  background: #222;
-  color: #fff;
+
+.button:active {
+  transform: scale(90%);
 }
 
 /* Announcement */
@@ -122,6 +128,8 @@ button {
   justify-content: space-between;
   padding: 10px 16px;
   font-size: 12px;
+  background-color: #3B2418;
+  color: #F2E8DA;
 }
 .announcement__item {
   flex: 1;

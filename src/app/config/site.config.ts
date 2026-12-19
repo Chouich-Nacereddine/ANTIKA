@@ -20,18 +20,17 @@ export interface SiteConfig {
     line: string;
     fontLatin: string;
     fontArabic: string;
-    /** Google Fonts stylesheet URL (set to '' to disable). */
     fontsUrl: string;
   };
+
   layout: { productsPerRow: number; suggestionsCount: number };
-  announcements: string[]; // i18n keys
-  menu: { key: string; link: string }[]; // key → i18n "nav.<key>"
+  announcements: string[];
+  menu: { key: string; link: string }[];
   social: { facebook?: string; instagram?: string; tiktok?: string };
   payments: string[];
   checkout: {
-    /** 'whatsapp' = order sent to WhatsApp, 'email' = mailto, 'api' = POST to apiUrl */
     mode: 'whatsapp' | 'email' | 'api';
-    whatsappNumber: string; // international format without +
+    whatsappNumber: string;
     email: string;
     apiUrl: string;
   };
@@ -39,7 +38,7 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  brand: { name: 'ANTIKA', logoImage: null }, // logoImage: '/img/logo.svg' to use an image
+  brand: { name: 'ANTIKA', logoImage: null },
 
   languages: [
     { code: 'fr', label: 'Français', dir: 'ltr' },
@@ -51,10 +50,10 @@ export const SITE_CONFIG: SiteConfig = {
   currency: { code: 'MAD', symbol: 'dh', position: 'after' },
 
   theme: {
-    text: '#212529',
-    background: '#fff',
-    accent: '#b08d57',
-    button: '#000000',
+    text: '#3B2418',
+    background: '#F2E8DA',
+    accent: '#3B2418',
+    button: '#8EC5FF',
     saleBadge: '#f1ede6',
     line: '#e7e2d9',
     fontLatin: "'Libre Baskerville', Georgia, serif",

@@ -39,6 +39,8 @@ export interface Category {
 export const CATEGORIES: Category[] = [
   { id: 'teapots', name: L('Théières', 'Teapots', 'أباريق الشاي'), image: '/img/default.jpg' },
   { id: 'trays', name: L('Plateaux', 'Trays', 'صواني'), image: '/img/default.jpg' },
+  { id: 'cups', name: L('Tasses', 'Cups', 'أكواب'), image: '/img/default.jpg' },
+  { id: 'decoration', name: L('Décorations', 'Decorations', 'ديكور'), image: '/img/default.jpg' },
 ];
 
 const COMMON_DETAILS: DetailSection[] = [
