@@ -1,0 +1,58 @@
+<main class="site-main">
+  <div class="container container--narrow">
+    @if (ready) {
+      @if (orders.current(); as o) {
+        @if (o.status === 'draft') {
+          <h1 class="page-title">{{ i18n.t('order.pendingTitle') }}</h1>
+          <p>
+            {{
+              i18n.t(orders.channel === 'email' ? 'order.pendingEmail' : 'order.pendingWhatsapp')
+            }}
+          </p>
+          <div class="order-actions">
+            <button type="button" class="button button--dark" (click)="confirmSent()">
+              {{ i18n.t('order.sentButton') }}
+            </button>
+            <a class="button" [href]="orders.messageLink()" target="_blank" rel="noopener">
+              {{ i18n.t(orders.channel === 'email' ? 'order.openEmail' : 'order.openWhatsapp') }}
+            </a>
+          </div>
+          <p class="cod-note">
+            {{ i18n.t('order.keptNote') }}
+            <a class="link" [routerLink]="links.page('cart')">{{ i18n.t('order.backToCart') }}</a>
+          </p>
+        } @else {
+          <h1 class="page-title">{{ i18n.t('order.doneTitle') }}</h1>
+          <p>{{ i18n.t('order.doneText') }}</p>
+          <div class="order-actions">
+            <a class="button button--dark" [routerLink]="links.page('shop')">{{
+              i18n.t('cart.continue')
+            }}</a>
+          </div>
+        }
+
+        <section class="section">
+          <h2 class="section__title">{{ i18n.t('order.summary') }}</h2>
+          <p>
+            {{ i18n.t('order.reference') }}: <strong dir="ltr">{{ o.ref }}</strong>
+          </p>
+          <ul class="order-lines">
+            @for (l of o.items; track $index) {
+              <li>
+                <span>{{ orders.itemLabel(l) }}</span>
+                <span>{{ i18n.money(l.unitPrice * l.quantity) }}</span>
+              </li>
+            }
+            <li>
+              <strong>{{ i18n.t('common.total') }}</strong>
+              <strong>{{ i18n.money(o.total) }}</strong>
+            </li>
+          </ul>
+        </section>
+      } @else {
+        <h1 class="page-title">{{ i18n.t('order.noneTitle') }}</h1>
+        <a class="button" [routerLink]="links.page('shop')">{{ i18n.t('cart.continue') }}</a>
+      }
+    }
+  </div>
+</main>

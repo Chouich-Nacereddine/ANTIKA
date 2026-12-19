@@ -1,0 +1,43 @@
+<ng-template #rich let-parts>
+  @for (p of parts; track $index) {
+    @switch (p.kind) {
+      @case ('value') {<bdi [attr.dir]="isArabic(p.text) ? 'rtl' : 'ltr'">{{ p.text }}</bdi>}
+      @case ('missing') {<mark>{{ p.text }}</mark>}
+      @default {{{ p.text }}}
+    }
+  }
+</ng-template>
+
+<main class="site-main">
+  <div class="container container--narrow legal">
+    <h1 class="page-title">{{ document().title }}</h1>
+    <p class="legal__updated">
+      {{ i18n.t('legal.updated') }} <bdi>{{ i18n.date(updated) }}</bdi>
+    </p>
+    <p><ng-container [ngTemplateOutlet]="rich" [ngTemplateOutletContext]="{ $implicit: document().intro }" /></p>
+
+    @for (s of document().sections; track s.title) {
+      <section>
+        <h2>{{ s.title }}</h2>
+        @for (t of s.text; track $index) {
+          <p><ng-container [ngTemplateOutlet]="rich" [ngTemplateOutletContext]="{ $implicit: t }" /></p>
+        }
+        @if (s.list.length) {
+          <ul>
+            @for (t of s.list; track $index) {
+              <li><ng-container [ngTemplateOutlet]="rich" [ngTemplateOutletContext]="{ $implicit: t }" /></li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    <ul class="legal__links">
+      @for (id of pages; track id) {
+        @if (id !== page()) {
+          <li><a [routerLink]="links.page(id)">{{ linkTitle(id) }}</a></li>
+        }
+      }
+    </ul>
+  </div>
+</main>

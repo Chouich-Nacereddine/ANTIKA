@@ -4,24 +4,37 @@
       <div class="hero__text">
         <h1>{{ i18n.t('home.heroTitle') }}</h1>
         <p>{{ i18n.t('home.heroText') }}</p>
-        <a class="button button--dark" routerLink="/shop">{{ i18n.t('home.heroButton') }}</a>
+        <a class="button button--dark" [routerLink]="links.page('shop')">{{ i18n.t('home.heroButton') }}</a>
       </div>
       <div class="hero__media">
         <span class="hero__frame" aria-hidden="true"></span>
         <span class="hero__dots" aria-hidden="true"></span>
-        <div class="hero__arch arch"><img src="img/default.jpg" alt="" /></div>
+        <div class="hero__arch arch"><img src="/img/default.jpg" [alt]="i18n.t('home.heroAlt')" width="640" height="640" fetchpriority="high" /></div>
         <span class="hero__badge">{{ i18n.t('announce.handmade') }}</span>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section story">
+    <div class="container story__inner" appReveal>
+      <app-brand-video />
+      <div class="story__text">
+        <p class="eyebrow">{{ i18n.t('story.eyebrow') }}</p>
+        <h2>{{ i18n.t('story.title') }}</h2>
+        <p>{{ i18n.t('story.p1') }}</p>
+        <p>{{ i18n.t('story.p2') }}</p>
+        <a class="button" [routerLink]="links.page('about')">{{ i18n.t('story.more') }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
     <div class="container">
-      <h2 class="section__title">{{ i18n.t('home.categories') }}</h2>
+      <h2 class="section__title" appReveal>{{ i18n.t('home.categories') }}</h2>
       <ul class="cat-grid">
-        @for (c of categories; track c.id) {
-          <li>
-            <a class="cat-card" routerLink="/shop" [queryParams]="{ cat: c.id }">
+        @for (c of categories(); track c.id) {
+          <li appReveal>
+            <a class="cat-card" [routerLink]="links.category(c)">
               <span class="arch"><img [src]="c.image" alt="" loading="lazy" /></span>
               <span class="cat-card__name">{{ i18n.tr(c.name) }}</span>
             </a>
@@ -31,17 +44,44 @@
     </div>
   </section>
 
+  <app-craft />
+
   <section class="section">
     <div class="container">
-      <h2 class="section__title">{{ i18n.t('home.products') }}</h2>
+      <h2 class="section__title" appReveal>{{ i18n.t('home.products') }}</h2>
       <ul class="products">
-        @for (p of products; track p.id) {
-          <li class="product-card"><app-product-card [product]="p" /></li>
+        @for (p of products(); track p.id) {
+          <li class="product-card" appReveal><app-product-card [product]="p" /></li>
         }
       </ul>
       <p class="center">
-        <a class="button" routerLink="/shop">{{ i18n.t('nav.all') }}</a>
+        <a class="button" [routerLink]="links.page('shop')">{{ i18n.t('nav.all') }}</a>
       </p>
+    </div>
+  </section>
+
+  <section class="section promises">
+    <div class="container">
+      <ul class="promises__list">
+        @for (p of promises; track p) {
+          <li appReveal>
+            <strong>{{ i18n.t('story.promise' + p) }}</strong>
+            <span>{{ i18n.t('story.promise' + p + 'Text') }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section__title" appReveal>{{ i18n.t('story.inspirationTitle') }}</h2>
+      <p class="section__intro">{{ i18n.t('story.inspirationText') }}</p>
+      <ul class="inspiration">
+        @for (img of inspiration; track img) {
+          <li appReveal><img [src]="img" alt="" loading="lazy" width="800" height="1000" /></li>
+        }
+      </ul>
     </div>
   </section>
 </main>

@@ -1,3 +1,6 @@
+import { FixedPageId } from '../core/pages';
+import { PaymentMethod } from '../models/order.model';
+
 export type Lang = 'fr' | 'en' | 'ar';
 
 export interface LanguageDef {
@@ -7,6 +10,11 @@ export interface LanguageDef {
 }
 
 export interface SiteConfig {
+  /**
+   * Address of the online site, e.g. 'https://www.antika.ma'. Empty = not launched yet: search engines
+   * are asked not to list the site, and there is no sitemap.
+   */
+  siteUrl: string;
   brand: { name: string; logoImage: string | null };
   languages: LanguageDef[];
   defaultLang: Lang;
@@ -25,9 +33,19 @@ export interface SiteConfig {
 
   layout: { productsPerRow: number; suggestionsCount: number };
   announcements: string[];
-  menu: { key: string; link: string }[];
+  /** `fragment` scrolls to the section with that id on the target page. */
+  menu: { key: string; page: FixedPageId; fragment?: string }[];
   social: { facebook?: string; instagram?: string; tiktok?: string };
-  payments: string[];
+  /** Accepted payment methods; the first one is the default. */
+  payments: [PaymentMethod, ...PaymentMethod[]];
+  /** Delivery price in the store currency. 0 = free delivery. */
+  shipping: {
+    cost: number;
+    /** Shown on the legal pages, e.g. "2 à 5 jours ouvrables". Empty = shown as "to complete". */
+    delay: Record<Lang, string>;
+  };
+  /** Star ratings and review counts. Keep false until the reviews in products.data.ts are real. */
+  showReviews: boolean;
   checkout: {
     mode: 'whatsapp' | 'email' | 'api';
     whatsappNumber: string;
@@ -35,9 +53,29 @@ export interface SiteConfig {
     apiUrl: string;
   };
   contact: { email: string; phone: string; address: Record<Lang, string> };
+  /** Company details for the legal pages. An empty value is highlighted there as "to complete". */
+  legal: {
+    company: string;
+    form: string;
+    capital: string;
+    /** Full street address: also used for returns. */
+    address: string;
+    rc: string;
+    ice: string;
+    taxId: string;
+    /** Receipt number of the declaration to the CNDP. */
+    cndp: string;
+    /** Name, address and phone of the website host. */
+    host: string;
+    /** Last change of the legal texts (ISO date). */
+    updated: string;
+  };
+  /** Meta (Facebook) Pixel. Loaded only after the visitor accepts cookies. Empty = no pixel, no banner. */
+  metaPixelId: string;
 }
 
 export const SITE_CONFIG: SiteConfig = {
+  siteUrl: '',
   brand: { name: 'ANTIKA', logoImage: null },
 
   languages: [
@@ -53,7 +91,7 @@ export const SITE_CONFIG: SiteConfig = {
     text: '#3B2418',
     background: '#F2E8DA',
     accent: '#3B2418',
-    button: '#8EC5FF',
+    button: '#3B2418',
     saleBadge: '#f1ede6',
     line: '#e7e2d9',
     fontLatin: "'Libre Baskerville', Georgia, serif",
@@ -67,10 +105,11 @@ export const SITE_CONFIG: SiteConfig = {
   announcements: ['announce.delivery', 'announce.cod', 'announce.handmade'],
 
   menu: [
-    { key: 'home', link: '/' },
-    { key: 'categories', link: '/shop' },
-    { key: 'contact', link: '/contact' },
-    { key: 'all', link: '/shop' },
+    { key: 'home', page: 'home' },
+    { key: 'categories', page: 'home', fragment: 'categories' },
+    { key: 'shop', page: 'shop' },
+    { key: 'about', page: 'about' },
+    { key: 'contact', page: 'contact' },
   ],
 
   social: {
@@ -78,7 +117,11 @@ export const SITE_CONFIG: SiteConfig = {
     instagram: 'https://instagram.com/',
   },
 
-  payments: ['visa', 'mastercard', 'cod'],
+  payments: ['cod'],
+
+  shipping: { cost: 0, delay: { fr: '', en: '', ar: '' } },
+
+  showReviews: false,
 
   checkout: {
     mode: 'whatsapp',
@@ -91,9 +134,25 @@ export const SITE_CONFIG: SiteConfig = {
     email: 'hello@example.com',
     phone: '+212 600 000 000',
     address: {
-      fr: 'Casablanca, Maroc',
-      en: 'Casablanca, Morocco',
-      ar: 'الدار البيضاء، المغرب',
+      fr: 'Fès, Maroc',
+      en: 'Fez, Morocco',
+      ar: 'فاس، المغرب',
     },
   },
+
+  // TO COMPLETE before launch.
+  legal: {
+    company: '',
+    form: '',
+    capital: '',
+    address: '',
+    rc: '',
+    ice: '',
+    taxId: '',
+    cndp: '',
+    host: '',
+    updated: '2026-12-19',
+  },
+
+  metaPixelId: '1407266441123786',
 };

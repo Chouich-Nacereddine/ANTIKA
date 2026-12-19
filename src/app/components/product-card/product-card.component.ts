@@ -1,7 +1,8 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n.service';
-import { Product } from '../../data/products.data';
+import { LinksService } from '../../core/links.service';
+import { Product } from '../../models/catalog.model';
 
 @Component({
   selector: 'app-product-card',
@@ -10,5 +11,6 @@ import { Product } from '../../data/products.data';
 })
 export class ProductCard {
   i18n = inject(I18n);
+  links = inject(LinksService);
   product = input.required<Product>();
 }

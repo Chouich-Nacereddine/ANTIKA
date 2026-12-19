@@ -1,9 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { SITE_CONFIG } from '../../config/site.config';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../core/cart.service';
 import { I18n } from '../../core/i18n.service';
+import { LinksService } from '../../core/links.service';
+import { OrderService } from '../../core/order.service';
+import { unitPrice } from '../../models/catalog.model';
 
 @Component({
   selector: 'app-cart',
@@ -12,42 +15,34 @@ import { I18n } from '../../core/i18n.service';
 })
 export class Cart {
   i18n = inject(I18n);
+  links = inject(LinksService);
+  /** The generated page stays empty: the cart and the order only exist in the browser. */
+  ready = isPlatformBrowser(inject(PLATFORM_ID));
   cart = inject(CartService);
+  private orders = inject(OrderService);
+  private router = inject(Router);
 
   form = { name: '', phone: '', city: '', address: '', notes: '' };
+  acceptTerms = false;
+  unitPrice = unitPrice;
   invalid = signal(false);
+  termsMissing = signal(false);
+  sending = signal(false);
+  failed = signal(false);
 
-  submit(valid: boolean): void {
+  async submit(valid: boolean): Promise<void> {
     this.invalid.set(!valid);
-    if (!valid) return;
-
-    const lines = this.cart
-      .detailed()
-      .map(
-        (l) =>
-          `• ${l.product.name.fr}${l.size ? ' (' + l.size + ')' : ''} x${l.qty} — ${this.i18n.money((l.product.salePrice ?? l.product.price) * l.qty)}`,
-      )
-      .join('\n');
-    const msg =
-      `${this.i18n.t('cart.orderIntro')}\n\n${lines}\n\n${this.i18n.t('common.total')}: ${this.i18n.money(this.cart.total())}\n\n` +
-      `${this.form.name}\n${this.form.phone}\n${this.form.city}\n${this.form.address}\n${this.form.notes}`;
-
-    const c = SITE_CONFIG.checkout;
-    if (c.mode === 'whatsapp') {
-      window.open(`https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-    } else if (c.mode === 'email') {
-      window.location.href = `mailto:${c.email}?subject=${encodeURIComponent(this.i18n.t('cart.orderIntro'))}&body=${encodeURIComponent(msg)}`;
-    } else if (c.mode === 'api' && c.apiUrl) {
-      fetch(c.apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customer: this.form,
-          lines: this.cart.lines(),
-          total: this.cart.total(),
-        }),
-      });
+    this.termsMissing.set(!this.acceptTerms);
+    if (!valid || !this.acceptTerms || this.sending()) return;
+    this.failed.set(false);
+    this.sending.set(true);
+    try {
+      await this.orders.place(this.form);
+      this.router.navigateByUrl(this.links.page('order'));
+    } catch {
+      this.failed.set(true);
+    } finally {
+      this.sending.set(false);
     }
-    this.cart.clear();
   }
 }

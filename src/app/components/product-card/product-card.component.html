@@ -1,9 +1,12 @@
-<a class="product-card__link" [routerLink]="['/products', product().slug]">
+<a class="product-card__link" [routerLink]="links.product(product())">
   <span class="product-card__media arch">
     @if (product().salePrice) {
       <span class="onsale">{{ i18n.t('common.sale') }}</span>
     }
     <img [src]="product().images[0]" [alt]="i18n.tr(product().name)" loading="lazy" />
+    @if (product().images[1]; as second) {
+      <img class="product-card__second" [src]="second" alt="" loading="lazy" />
+    }
   </span>
   <span class="product-card__title">{{ i18n.tr(product().name) }}</span>
   <span class="product-card__price">

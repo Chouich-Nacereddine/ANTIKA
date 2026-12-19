@@ -1,5 +1,7 @@
-import { Injectable, computed, signal } from '@angular/core';
-import { PRODUCTS, Product } from '../data/products.data';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { SITE_CONFIG } from '../config/site.config';
+import { Product, unitPrice } from '../models/catalog.model';
+import { CatalogService } from './catalog.service';
 
 export interface CartLine {
   productId: number;
@@ -11,17 +13,23 @@ const KEY = 'saffra_cart';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
+  private catalog = inject(CatalogService);
+
   readonly lines = signal<CartLine[]>(this.restore());
 
   readonly detailed = computed(() =>
     this.lines()
-      .map((l) => ({ ...l, product: PRODUCTS.find((p) => p.id === l.productId) as Product }))
+      .map((l) => ({ ...l, product: this.catalog.byId(l.productId) as Product }))
       .filter((l) => !!l.product),
   );
   readonly count = computed(() => this.lines().reduce((n, l) => n + l.qty, 0));
-  readonly total = computed(() =>
-    this.detailed().reduce((sum, l) => sum + (l.product.salePrice ?? l.product.price) * l.qty, 0),
+  readonly subtotal = computed(() =>
+    this.detailed().reduce((sum, l) => sum + unitPrice(l.product) * l.qty, 0),
   );
+
+  readonly shipping = SITE_CONFIG.shipping.cost;
+  /** Amount the customer pays on delivery. */
+  readonly total = computed(() => this.subtotal() + this.shipping);
 
   add(productId: number, qty = 1, size?: string): void {
     const lines = [...this.lines()];

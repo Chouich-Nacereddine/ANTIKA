@@ -49,6 +49,16 @@
       </ul>
     </div>
 
+    <nav class="footer-links" [attr.aria-label]="i18n.t('footer.legal')">
+      <a [routerLink]="links.page('terms')">{{ i18n.t('footer.terms') }}</a>
+      <a [routerLink]="links.page('delivery-returns')">{{ i18n.t('footer.delivery') }}</a>
+      <a [routerLink]="links.page('privacy')">{{ i18n.t('footer.privacy') }}</a>
+      <a [routerLink]="links.page('legal-notice')">{{ i18n.t('footer.notice') }}</a>
+      @if (hasPixel) {
+        <button type="button" (click)="consent.reopen()">{{ i18n.t('footer.cookies') }}</button>
+      }
+    </nav>
+
     <p class="copyright">© {{ year }} {{ brand }}. {{ i18n.t('footer.rights') }}</p>
   </div>
 </footer>

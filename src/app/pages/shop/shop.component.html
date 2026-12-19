@@ -1,11 +1,14 @@
 <main class="site-main">
   <div class="container">
-    <h1 class="page-title">{{ i18n.t('shop.title') }}</h1>
+    <h1 class="page-title">{{ heading() }}</h1>
+    @if (category(); as c) {
+      <p class="section__intro">{{ i18n.tr(c.description) }}</p>
+    }
 
     <div class="filters">
-      <a routerLink="/shop" [class.active]="!cat()">{{ i18n.t('shop.filterAll') }}</a>
-      @for (c of categories; track c.id) {
-        <a routerLink="/shop" [queryParams]="{ cat: c.id }" [class.active]="cat() === c.id">{{
+      <a [routerLink]="links.page('shop')" [class.active]="!category()">{{ i18n.t('shop.filterAll') }}</a>
+      @for (c of categories(); track c.id) {
+        <a [routerLink]="links.category(c)" [class.active]="category()?.id === c.id">{{
           i18n.tr(c.name)
         }}</a>
       }
@@ -14,11 +17,11 @@
     @if (items().length) {
       <ul class="products">
         @for (p of items(); track p.id) {
-          <li class="product-card"><app-product-card [product]="p" /></li>
+          <li class="product-card" appReveal><app-product-card [product]="p" /></li>
         }
       </ul>
     } @else {
-      <p>{{ i18n.t('shop.empty') }}</p>
+      <p>{{ i18n.t(category() && !q() ? 'shop.comingSoon' : 'shop.empty') }}</p>
     }
   </div>
 </main>

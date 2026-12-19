@@ -1,0 +1,15 @@
+<main class="site-main">
+  <div class="container about__inner">
+    <div class="about__text">
+      <h1 class="page-title">{{ i18n.t('about.title') }}</h1>
+      <p>{{ i18n.t('about.intro') }}</p>
+      <h2>{{ i18n.t('about.whoTitle') }}</h2>
+      <p>{{ i18n.t('about.whoText') }}</p>
+      <h2>{{ i18n.t('about.whereTitle') }}</h2>
+      <p>{{ i18n.t('about.whereText') }}</p>
+      <a class="button button--dark" [routerLink]="links.page('shop')">{{ i18n.t('about.cta') }}</a>
+    </div>
+    <app-brand-video />
+  </div>
+  <app-craft />
+</main>

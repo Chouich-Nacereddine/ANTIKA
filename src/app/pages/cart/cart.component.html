@@ -1,66 +1,105 @@
 <main class="site-main">
   <div class="container container--narrow">
-    <h1 class="page-title">{{ i18n.t('cart.title') }}</h1>
+    @if (ready) {
+      <h1 class="page-title">{{ i18n.t('cart.title') }}</h1>
 
-    @if (cart.detailed().length === 0) {
-      <p>{{ i18n.t('cart.empty') }}</p>
-      <a class="button" routerLink="/shop">{{ i18n.t('cart.continue') }}</a>
-    } @else {
-      <ul class="cart-lines">
-        @for (l of cart.detailed(); track $index; let i = $index) {
-          <li class="cart-line">
-            <img [src]="l.product.images[0]" alt="" />
-            <div class="cart-line__info">
-              <a [routerLink]="['/products', l.product.slug]">{{ i18n.tr(l.product.name) }}</a>
-              @if (l.size) {
-                <small>{{ i18n.t('common.size') }}: {{ l.size }}</small>
-              }
-              <button type="button" class="link" (click)="cart.remove(i)">
-                {{ i18n.t('common.remove') }}
-              </button>
-            </div>
-            <div class="qty">
-              <button type="button" (click)="cart.setQty(i, l.qty - 1)">−</button>
-              <span>{{ l.qty }}</span>
-              <button type="button" (click)="cart.setQty(i, l.qty + 1)">+</button>
-            </div>
-            <strong>{{ i18n.money((l.product.salePrice ?? l.product.price) * l.qty) }}</strong>
-          </li>
-        }
-      </ul>
+      @if (cart.detailed().length === 0) {
+        <p>{{ i18n.t('cart.empty') }}</p>
+        <a class="button" [routerLink]="links.page('shop')">{{ i18n.t('cart.continue') }}</a>
+      } @else {
+        <ul class="cart-lines">
+          @for (l of cart.detailed(); track $index; let i = $index) {
+            <li class="cart-line">
+              <img [src]="l.product.images[0]" alt="" />
+              <div class="cart-line__info">
+                <a [routerLink]="links.product(l.product)">{{ i18n.tr(l.product.name) }}</a>
+                @if (l.size) {
+                  <small>{{ i18n.t('common.size') }}: {{ l.size }}</small>
+                }
+                <button type="button" class="link" (click)="cart.remove(i)">
+                  {{ i18n.t('common.remove') }}
+                </button>
+              </div>
+              <div class="qty">
+                <button type="button" (click)="cart.setQty(i, l.qty - 1)">−</button>
+                <span>{{ l.qty }}</span>
+                <button type="button" (click)="cart.setQty(i, l.qty + 1)">+</button>
+              </div>
+              <strong>{{ i18n.money(unitPrice(l.product) * l.qty) }}</strong>
+            </li>
+          }
+        </ul>
 
-      <p class="cart-total">
-        {{ i18n.t('common.total') }}: <strong>{{ i18n.money(cart.total()) }}</strong>
-      </p>
+        <dl class="cart-summary">
+          <div>
+            <dt>{{ i18n.t('cart.subtotal') }}</dt>
+            <dd>{{ i18n.money(cart.subtotal()) }}</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('cart.delivery') }}</dt>
+            <dd>{{ cart.shipping ? i18n.money(cart.shipping) : i18n.t('cart.free') }}</dd>
+          </div>
+          <div class="cart-summary__total">
+            <dt>{{ i18n.t('common.total') }}</dt>
+            <dd>{{ i18n.money(cart.total()) }}</dd>
+          </div>
+        </dl>
 
-      <h2 class="section__title">{{ i18n.t('cart.checkoutTitle') }}</h2>
-      <form class="form" #f="ngForm" (ngSubmit)="submit(f.valid ?? false)">
-        <label
-          >{{ i18n.t('cart.fullName') }}
-          <input name="name" [(ngModel)]="form.name" required />
-        </label>
-        <label
-          >{{ i18n.t('cart.phone') }}
-          <input name="phone" type="tel" [(ngModel)]="form.phone" required />
-        </label>
-        <label
-          >{{ i18n.t('cart.city') }}
-          <input name="city" [(ngModel)]="form.city" required />
-        </label>
-        <label
-          >{{ i18n.t('cart.address') }}
-          <input name="address" [(ngModel)]="form.address" required />
-        </label>
-        <label
-          >{{ i18n.t('cart.notes') }}
-          <textarea name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
-        </label>
-        @if (invalid()) {
-          <p class="error">{{ i18n.t('cart.required') }}</p>
-        }
-        <p class="cod-note">{{ i18n.t('cart.codNote') }}</p>
-        <button type="submit" class="button button--dark">{{ i18n.t('cart.placeOrder') }}</button>
-      </form>
+        <h2 class="section__title">{{ i18n.t('cart.checkoutTitle') }}</h2>
+        <form class="form" #f="ngForm" (ngSubmit)="submit(f.valid ?? false)">
+          <label
+            >{{ i18n.t('cart.fullName') }}
+            <input name="name" [(ngModel)]="form.name" required />
+          </label>
+          <label
+            >{{ i18n.t('cart.phone') }}
+            <input name="phone" type="tel" [(ngModel)]="form.phone" required />
+          </label>
+          <label
+            >{{ i18n.t('cart.city') }}
+            <input name="city" [(ngModel)]="form.city" required />
+          </label>
+          <label
+            >{{ i18n.t('cart.address') }}
+            <input name="address" [(ngModel)]="form.address" required />
+          </label>
+          <label
+            >{{ i18n.t('cart.notes') }}
+            <textarea name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
+          </label>
+          @if (invalid()) {
+            <p class="error">{{ i18n.t('cart.required') }}</p>
+          }
+          @if (failed()) {
+            <p class="error" role="alert">{{ i18n.t('cart.sendError') }}</p>
+          }
+          <p class="cod-note">
+            {{ i18n.t('cart.codNote') }} {{ i18n.t('cart.privacyNote') }}
+            <a class="link" [routerLink]="links.page('privacy')" target="_blank">{{
+              i18n.t('cart.privacyLink')
+            }}</a>
+          </p>
+          <div class="form__check">
+            <input
+              id="accept-terms"
+              name="terms"
+              type="checkbox"
+              [(ngModel)]="acceptTerms"
+              (ngModelChange)="termsMissing.set(false)"
+            />
+            <label for="accept-terms">{{ i18n.t('cart.acceptTerms') }}</label>
+            <a class="link" [routerLink]="links.page('terms')" target="_blank">{{
+              i18n.t('cart.readTerms')
+            }}</a>
+          </div>
+          @if (termsMissing()) {
+            <p class="error" role="alert">{{ i18n.t('cart.termsRequired') }}</p>
+          }
+          <button type="submit" class="button button--dark" [disabled]="sending()">
+            {{ i18n.t('cart.placeOrder') }}
+          </button>
+        </form>
+      }
     }
   </div>
 </main>

@@ -1,14 +1,20 @@
+import { DOCUMENT } from '@angular/common';
+import { Injectable, effect, inject, isDevMode } from '@angular/core';
+import { SITE_CONFIG } from '../config/site.config';
+import { ConsentService } from './consent.service';
 
-import { Injectable } from '@angular/core';
+type Fbq = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[];
+  push: unknown;
+  loaded: boolean;
+  version: string;
+};
 
 declare global {
   interface Window {
-    fbq?: (
-      command: string,
-      event: string,
-      params?: Record<string, any>,
-      options?: Record<string, any>
-    ) => void;
+    fbq?: Fbq;
+    _fbq?: Fbq;
   }
 }
 
@@ -17,11 +23,63 @@ declare global {
 })
 export class MetaPixelService {
 
-  private readonly pixelId = '1407266441123786';
+  private readonly pixelId = SITE_CONFIG.metaPixelId;
+  private doc = inject(DOCUMENT);
+  private consent = inject(ConsentService);
+  private wasAccepted = this.consent.choice() === 'accepted';
+
+  constructor() {
+    if (this.wasAccepted) this.start();
+    effect(() => {
+      const accepted = this.consent.choice() === 'accepted';
+      if (accepted === this.wasAccepted) return;
+      this.wasAccepted = accepted;
+      if (accepted) {
+        this.start();
+        this.pageView(); // the page where the visitor accepted
+      } else {
+        this.stop();
+      }
+    });
+  }
 
   private get isAvailable(): boolean {
-    return typeof window !== 'undefined'
-      && typeof window.fbq === 'function';
+    return !!this.pixelId && this.consent.choice() === 'accepted';
+  }
+
+  /** Meta's own loader, run only once the visitor has accepted. */
+  private start(): void {
+    if (!this.pixelId || isDevMode()) return;
+    if (window.fbq) {
+      window.fbq('consent', 'grant');
+    } else {
+      const fbq = ((...args: unknown[]) => {
+        if (fbq.callMethod) fbq.callMethod(...args);
+        else fbq.queue.push(args);
+      }) as Fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+      window.fbq = window._fbq = fbq;
+
+      const script = this.doc.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      this.doc.head.appendChild(script);
+
+      fbq('set', 'autoConfig', false, this.pixelId);
+      fbq('init', this.pixelId);
+    }
+  }
+
+  /** The visitor changed their mind: stop sending and delete Meta's cookies. */
+  private stop(): void {
+    window.fbq?.('consent', 'revoke');
+    const host = this.doc.location.hostname;
+    const domains = ['', ...host.split('.').map((_, i, all) => `;domain=.${all.slice(i).join('.')}`)];
+    for (const name of ['_fbp', '_fbc'])
+      for (const domain of domains) this.doc.cookie = `${name}=;path=/;max-age=0${domain}`;
   }
 
   // Track standard Meta events
@@ -32,6 +90,12 @@ export class MetaPixelService {
   ): void {
 
     if (!this.isAvailable) return;
+
+    // Local development must not pollute the real Meta statistics.
+    if (isDevMode()) {
+      console.debug('[Meta Pixel]', event, params);
+      return;
+    }
 
     if (eventId) {
       window.fbq!(
@@ -52,6 +116,11 @@ export class MetaPixelService {
   ): void {
 
     if (!this.isAvailable) return;
+
+    if (isDevMode()) {
+      console.debug('[Meta Pixel]', event, params);
+      return;
+    }
 
     window.fbq!('trackCustom', event, params);
   }

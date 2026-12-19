@@ -9,10 +9,12 @@
     "categories": "Catégories",
     "contact": "Contact",
     "all": "Tous nos produits",
+    "shop": "Boutique",
     "menu": "Menu",
     "search": "Rechercher",
     "account": "Mon compte",
-    "cart": "Panier"
+    "cart": "Panier",
+    "about": "Notre histoire"
   },
   "common": {
     "sale": "Promotion",
@@ -27,29 +29,74 @@
     "language": "Langue",
     "country": "Pays/région",
     "morocco": "Maroc",
-    "viewAll": "Tout voir"
+    "viewAll": "Tout voir",
+    "breadcrumbs": "Fil d'Ariane"
   },
   "home": {
-    "heroTitle": "L'art du thé, à la marocaine",
-    "heroText": "Théières, plateaux et accessoires façonnés à la main par des artisans.",
+    "heroTitle": "L'artisanat de Fès, chez vous",
+    "heroText": "Pièces neuves en cuivre, en argent et en cuir, façonnées à la main dans l'ancienne médina de Fès.",
     "heroButton": "Découvrir la collection",
     "categories": "Catégories",
-    "products": "Nos produits"
+    "products": "Nos produits",
+    "heroAlt": "Théières marocaines dorées et gravées"
+  },
+  "story": {
+    "eyebrow": "Notre histoire",
+    "title": "Deux jeunes de Fès, une médina d'artisans",
+    "p1": "Nous sommes deux jeunes Marocains de Fès, ambitieux et attachés à notre ville.",
+    "p2": "Avec ANTIKA, nous voulons faire entrer le travail de ses artisans dans votre maison. Nos pièces viennent de l'ancienne médina. Elles sont neuves et faites à la main.",
+    "more": "Lire notre histoire",
+    "play": "Lire la vidéo",
+    "pause": "Mettre la vidéo en pause",
+    "videoLabel": "Artisans travaillant le cuivre et le cuir",
+    "videoNote": "Images d'illustration du travail du cuivre et du cuir.",
+    "craftTitle": "Le savoir-faire",
+    "copperTitle": "Le cuivre",
+    "copperText": "Le métal est martelé, puis gravé au ciselet, motif après motif.",
+    "silverTitle": "L'argent",
+    "silverText": "Des lignes fines et des reliefs ciselés, pour le service du thé et la décoration.",
+    "leatherTitle": "Le cuir",
+    "leatherText": "Une matière emblématique de Fès, connue pour ses tanneries à ciel ouvert.",
+    "promiseHand": "Fait main",
+    "promiseHandText": "Des pièces neuves, façonnées par des artisans.",
+    "promiseFes": "Origine Fès",
+    "promiseFesText": "Nos pièces viennent de l'ancienne médina.",
+    "promiseDelivery": "Livraison gratuite",
+    "promiseDeliveryText": "Partout au Maroc.",
+    "promiseCod": "Paiement à la livraison",
+    "promiseCodText": "Vous payez en espèces à la réception.",
+    "inspirationTitle": "Inspiration",
+    "inspirationText": "Lumière, thé et matières : des ambiances marocaines pour imaginer votre intérieur.",
+    "promiseReturns": "Retour sous 7 jours",
+    "promiseReturnsText": "Si vous changez d'avis, à compter de la réception."
+  },
+  "about": {
+    "title": "Notre histoire",
+    "intro": "ANTIKA est née à Fès, de l'envie de deux jeunes Marocains de faire connaître les artisans de leur ville.",
+    "whoTitle": "Qui sommes-nous ?",
+    "whoText": "Nous sommes deux jeunes de Fès. Dans l'ancienne médina de notre ville, on travaille encore le métal et le cuir à la main. Nous avons créé ANTIKA pour que ces gestes trouvent leur place dans les maisons d'aujourd'hui.",
+    "whereTitle": "D'où viennent nos pièces ?",
+    "whereText": "Elles viennent de l'ancienne médina de Fès. Ce sont des pièces neuves en cuivre, en argent et en cuir, faites à la main. De petites différences d'une pièce à l'autre sont la trace de ce travail.",
+    "cta": "Découvrir la collection"
   },
   "shop": {
     "title": "Tous nos produits",
     "filterAll": "Tous",
     "empty": "Aucun produit trouvé.",
-    "searchPlaceholder": "Rechercher un produit…"
+    "comingSoon": "Bientôt disponible : nos artisans préparent cette collection.",
+    "searchPlaceholder": "Rechercher un produit…",
+    "results": "Résultats pour « {{q}} »"
   },
   "product": {
     "addToCart": "Ajouter au panier",
     "checkout": "Passer au paiement",
     "cod": "(À la livraison)",
-    "shipping": "Frais d'expédition calculés à l'étape de paiement.",
+    "shipping": "Livraison : {{price}}",
     "suggestions": "Nos suggestions",
-    "notFound": "Produit introuvable",
-    "added": "Ajouté au panier"
+    "added": "Ajouté au panier",
+    "shippingFree": "Livraison gratuite partout au Maroc.",
+    "returns": "7 jours pour changer d'avis",
+    "soldOut": "Épuisé"
   },
   "cart": {
     "title": "Votre panier",
@@ -65,7 +112,31 @@
     "placeOrder": "Confirmer la commande",
     "codNote": "Vous payez en espèces à la réception de votre commande.",
     "required": "Ce champ est obligatoire.",
-    "orderIntro": "Nouvelle commande"
+    "orderIntro": "Nouvelle commande",
+    "delivery": "Livraison",
+    "free": "Gratuite",
+    "sendError": "La commande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
+    "privacyNote": "Vos coordonnées servent uniquement à traiter et à livrer votre commande.",
+    "privacyLink": "Confidentialité",
+    "acceptTerms": "J'accepte les conditions générales de vente.",
+    "readTerms": "Lire les CGV",
+    "termsRequired": "Cochez la case pour accepter les conditions générales de vente."
+  },
+  "order": {
+    "pendingTitle": "Dernière étape : envoyez votre commande",
+    "pendingWhatsapp": "WhatsApp s'est ouvert avec le détail de votre commande. Appuyez sur Envoyer dans WhatsApp, puis revenez ici pour confirmer.",
+    "pendingEmail": "Votre messagerie s'est ouverte avec le détail de votre commande. Envoyez le message, puis revenez ici pour confirmer.",
+    "sentButton": "J'ai envoyé le message",
+    "openWhatsapp": "Ouvrir WhatsApp à nouveau",
+    "openEmail": "Ouvrir ma messagerie à nouveau",
+    "backToCart": "Modifier mon panier",
+    "keptNote": "Votre panier est conservé tant que vous n'avez pas confirmé l'envoi.",
+    "doneTitle": "Merci pour votre commande !",
+    "doneText": "Nous vous contacterons par téléphone pour confirmer la livraison. Vous payez en espèces à la réception.",
+    "reference": "Référence",
+    "summary": "Votre commande",
+    "noneTitle": "Aucune commande en cours",
+    "termsAccepted": "J'ai accepté les conditions générales de vente (7 jours pour changer d'avis) :"
   },
   "contact": {
     "title": "Contactez-nous",
@@ -80,6 +151,75 @@
     "sent": "Merci ! Votre message a bien été préparé."
   },
   "footer": {
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "legal": "Informations légales",
+    "terms": "CGV",
+    "delivery": "Livraison et retours",
+    "privacy": "Confidentialité",
+    "notice": "Mentions légales",
+    "cookies": "Gérer les cookies"
+  },
+  "legal": {
+    "missing": "[à compléter]",
+    "updated": "Dernière mise à jour :",
+    "freeDelivery": "offerts"
+  },
+  "cookies": {
+    "title": "Cookies publicitaires",
+    "text": "Avec votre accord, nous utilisons le Pixel Meta (Facebook et Instagram) pour mesurer et adapter nos publicités. Le site fonctionne de la même façon si vous refusez.",
+    "more": "En savoir plus",
+    "accept": "Accepter",
+    "refuse": "Refuser"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou n'existe plus. La pièce que vous cherchez est peut-être dans la boutique."
+  },
+  "seo": {
+    "productEnd": "Fait main. Livraison partout au Maroc, paiement à la réception.",
+    "home": {
+      "title": "ANTIKA | Artisanat marocain de Fès, fait main",
+      "description": "Théières, plateaux, décoration et cuir : des pièces marocaines neuves, faites à la main, venues de l'ancienne médina de Fès. Livraison partout au Maroc."
+    },
+    "shop": {
+      "title": "Boutique d'artisanat marocain | ANTIKA",
+      "description": "Toutes nos pièces marocaines faites à la main : théières, plateaux et décoration. Livraison partout au Maroc, paiement à la réception."
+    },
+    "about": {
+      "title": "Notre histoire | ANTIKA",
+      "description": "Deux jeunes de Fès font connaître le travail des artisans de leur ville : cuivre, argent et cuir faits à la main."
+    },
+    "contact": {
+      "title": "Contact | ANTIKA",
+      "description": "Une question sur une pièce ou une commande ? Contactez ANTIKA, à Fès."
+    },
+    "cart": {
+      "title": "Votre panier | ANTIKA",
+      "description": "Vérifiez votre panier et confirmez votre commande."
+    },
+    "order": {
+      "title": "Votre commande | ANTIKA",
+      "description": "Le détail de votre commande."
+    },
+    "terms": {
+      "title": "Conditions générales de vente | ANTIKA",
+      "description": "Commande, paiement à la livraison, délai de rétractation de 7 jours et garantie légale chez ANTIKA."
+    },
+    "delivery-returns": {
+      "title": "Livraison et retours | ANTIKA",
+      "description": "Comment nous livrons au Maroc, et comment retourner une pièce dans les 7 jours si vous changez d'avis."
+    },
+    "privacy": {
+      "title": "Confidentialité et cookies | ANTIKA",
+      "description": "Les données que nous utilisons, pourquoi, et vos droits."
+    },
+    "legal-notice": {
+      "title": "Mentions légales | ANTIKA",
+      "description": "Les informations sur le site ANTIKA et son éditeur."
+    },
+    "not-found": {
+      "title": "Page introuvable | ANTIKA",
+      "description": "Cette page n'existe pas."
+    }
   }
 }

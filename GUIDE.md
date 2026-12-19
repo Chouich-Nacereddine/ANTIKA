@@ -50,7 +50,7 @@ npm install
 npm start          # http://localhost:4200
 npm run build      # dossier dist/saffra-angular/browser à déployer
 ```
-(Pour un hébergement statique, activez la redirection de toutes les URLs vers `index.html`.)
+(Voir « SEO et mise en ligne » plus bas avant de publier.)
 
 ### Où modifier quoi
 | Besoin                                   | Fichier |
@@ -63,6 +63,33 @@ npm run build      # dossier dist/saffra-angular/browser à déployer
 | Textes de l'interface FR / EN / AR       | `public/i18n/fr.json`, `en.json`, `ar.json` |
 | Images                                   | `public/img/` |
 | Styles globaux                           | `src/styles.scss` |
+
+### SEO et mise en ligne
+1. `site.config.ts` → `siteUrl` : mettez l'adresse du site en ligne (ex. `https://www.antika.ma`). Tant qu'il est vide, le site demande à Google de ne pas le référencer et il n'y a pas de sitemap.
+2. Lancez `npm run build` (pas `ng build` seul : le script `scripts/postbuild.mjs` ajoute `sitemap.xml`, `robots.txt`, `404.html` et la page d'accueil qui choisit la langue).
+3. Mettez en ligne le dossier `dist/saffra-angular/browser`. L'hébergeur doit servir `404.html` pour les pages inconnues. Ne redirigez pas toutes les adresses vers `index.html`.
+4. Envoyez `sitemap.xml` dans Google Search Console.
+
+- Chaque ajout ou modification de produit demande un nouveau `npm run build` et une mise en ligne.
+- Adresses des pages : `src/app/core/pages.ts`. Adresse d'un produit ou d'une catégorie : `slug` dans `products.data.ts`. Ne les changez plus une fois le site en ligne.
+- Titres et descriptions pour Google : `seo` dans `public/i18n/*.json` ; pour les catégories, `seoTitle` et `description` dans `products.data.ts`.
+- Une catégorie sans produit n'est pas proposée à Google. `soldOut: true` sur un produit l'affiche « Épuisé ».
+- Pour un bon aperçu sur WhatsApp, préférez des photos produit en JPG de moins de 300 Ko.
+
+### Pages légales et cookies
+- Informations de la société (nom, RC, ICE, adresse, hébergeur…) : `site.config.ts` → `legal`. Un champ vide s'affiche « [à compléter] » sur le site.
+- Délai de livraison : `site.config.ts` → `shipping.delay`.
+- Textes des CGV, retours, confidentialité et mentions légales : `src/app/data/legal/` (`fr.ts`, `en.ts`, `ar.ts`). Après une modification, changez la date `legal.updated`.
+- Pixel Meta : `site.config.ts` → `metaPixelId`. Il n'est chargé que si le visiteur accepte les cookies. Vide = ni pixel, ni bandeau.
+
+### Animations
+Ajoutez `appReveal` sur un élément pour le faire apparaître au défilement. Une deuxième photo dans `images` s'affiche au survol de la carte produit.
+Les animations sont désactivées pour les personnes qui réduisent les mouvements sur leur appareil.
+
+### Données centralisées
+Les pages ne lisent jamais les fichiers de données : elles passent par `CatalogService` et `OrderService`,
+qui utilisent `StoreRepository` (`src/app/core/data/`). Les formats (produit, commande, avis, abonné) sont dans `src/app/models/`.
+Pour passer à Supabase ou Firebase (V2) : créer une classe qui étend `StoreRepository`, puis la déclarer dans `app.config.ts`.
 
 ### Ajouter un produit
 Dans `products.data.ts`, copiez un objet de `PRODUCTS`, changez `id`, `slug`, les textes `L('français','english','العربية')`,

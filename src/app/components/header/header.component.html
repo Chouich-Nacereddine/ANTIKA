@@ -15,9 +15,10 @@
         @for (item of menu; track item.key) {
           <li>
             <a
-              [routerLink]="item.link"
+              [routerLink]="links.page(item.page)"
               routerLinkActive="active"
-              [routerLinkActiveOptions]="{ exact: item.link === '/' }"
+              [fragment]="item.fragment"
+              [routerLinkActiveOptions]="activeOptions"
               (click)="menuOpen.set(false)"
             >
               {{ i18n.t('nav.' + item.key) }}
@@ -25,9 +26,23 @@
           </li>
         }
       </ul>
+      <ul class="menu-langs" [attr.aria-label]="i18n.t('common.language')">
+        @for (l of i18n.languages; track l.code) {
+          <li>
+            <a
+              [routerLink]="links.translated(l.code)"
+              queryParamsHandling="preserve"
+              [attr.lang]="l.code"
+              [attr.aria-current]="l.code === i18n.lang() ? 'true' : null"
+              (click)="menuOpen.set(false)"
+              >{{ l.label }}</a
+            >
+          </li>
+        }
+      </ul>
     </nav>
 
-    <a class="site-logo" routerLink="/">
+    <a class="site-logo" [routerLink]="links.page('home')">
       @if (brand.logoImage) {
         <img [src]="brand.logoImage" [alt]="brand.name" />
       } @else {
@@ -50,8 +65,10 @@
             @for (l of i18n.languages; track l.code) {
               <li>
                 <a
-                  href="#"
-                  (click)="choose($event, l.code)"
+                  [routerLink]="links.translated(l.code)"
+                  queryParamsHandling="preserve"
+                  [attr.lang]="l.code"
+                  (click)="langOpen.set(false)"
                   [attr.aria-current]="l.code === i18n.lang() ? 'true' : null"
                   >{{ l.label }}</a
                 >
@@ -80,7 +97,7 @@
         </svg>
       </button>
 
-      <a class="icon-btn cart-link" routerLink="/cart" [attr.aria-label]="i18n.t('nav.cart')">
+      <a #cartLink class="icon-btn cart-link" [routerLink]="links.page('cart')" [attr.aria-label]="i18n.t('nav.cart')">
         <svg
           width="20"
           height="20"

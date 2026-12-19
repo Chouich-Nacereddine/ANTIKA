@@ -9,10 +9,12 @@
     "categories": "Categories",
     "contact": "Contact",
     "all": "All products",
+    "shop": "Shop",
     "menu": "Menu",
     "search": "Search",
     "account": "My account",
-    "cart": "Cart"
+    "cart": "Cart",
+    "about": "Our story"
   },
   "common": {
     "sale": "Sale",
@@ -27,29 +29,74 @@
     "language": "Language",
     "country": "Country/region",
     "morocco": "Morocco",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "breadcrumbs": "Breadcrumb"
   },
   "home": {
-    "heroTitle": "The art of tea, Moroccan style",
-    "heroText": "Teapots, trays and accessories handcrafted by artisans.",
+    "heroTitle": "The craft of Fez, in your home",
+    "heroText": "New copper, silver and leather pieces, made by hand in the old medina of Fez.",
     "heroButton": "Discover the collection",
     "categories": "Categories",
-    "products": "Our products"
+    "products": "Our products",
+    "heroAlt": "Golden, engraved Moroccan teapots"
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "title": "Two young people from Fez, a medina of artisans",
+    "p1": "We are two young Moroccans from Fez, ambitious and attached to our city.",
+    "p2": "With ANTIKA, we want to bring the work of its artisans into your home. Our pieces come from the old medina. They are new and made by hand.",
+    "more": "Read our story",
+    "play": "Play the video",
+    "pause": "Pause the video",
+    "videoLabel": "Artisans working copper and leather",
+    "videoNote": "Illustrative footage of copper and leather work.",
+    "craftTitle": "The craft",
+    "copperTitle": "Copper",
+    "copperText": "The metal is hammered, then engraved with a chisel, pattern after pattern.",
+    "silverTitle": "Silver",
+    "silverText": "Fine lines and chiselled reliefs, for serving tea and for decoration.",
+    "leatherTitle": "Leather",
+    "leatherText": "An emblem of Fez, a city known for its open-air tanneries.",
+    "promiseHand": "Handmade",
+    "promiseHandText": "New pieces, shaped by artisans.",
+    "promiseFes": "From Fez",
+    "promiseFesText": "Our pieces come from the old medina.",
+    "promiseDelivery": "Free delivery",
+    "promiseDeliveryText": "Everywhere in Morocco.",
+    "promiseCod": "Cash on delivery",
+    "promiseCodText": "You pay in cash when you receive your order.",
+    "inspirationTitle": "Inspiration",
+    "inspirationText": "Light, tea and materials: Moroccan moods to help you imagine your interior.",
+    "promiseReturns": "7-day returns",
+    "promiseReturnsText": "If you change your mind, from the day you receive it."
+  },
+  "about": {
+    "title": "Our story",
+    "intro": "ANTIKA was born in Fez, from the wish of two young Moroccans to share the work of their city's artisans.",
+    "whoTitle": "Who are we?",
+    "whoText": "We are two young people from Fez. In our city's old medina, metal and leather are still worked by hand. We created ANTIKA so that this craft finds its place in today's homes.",
+    "whereTitle": "Where do our pieces come from?",
+    "whereText": "They come from the old medina of Fez. They are new pieces in copper, silver and leather, made by hand. Small differences from one piece to the next are the mark of that work.",
+    "cta": "Discover the collection"
   },
   "shop": {
     "title": "All products",
     "filterAll": "All",
     "empty": "No products found.",
-    "searchPlaceholder": "Search a product…"
+    "comingSoon": "Coming soon: our artisans are preparing this collection.",
+    "searchPlaceholder": "Search a product…",
+    "results": "Results for “{{q}}”"
   },
   "product": {
     "addToCart": "Add to cart",
     "checkout": "Proceed to checkout",
     "cod": "(Cash on delivery)",
-    "shipping": "Shipping calculated at checkout.",
+    "shipping": "Delivery: {{price}}",
     "suggestions": "You may also like",
-    "notFound": "Product not found",
-    "added": "Added to cart"
+    "added": "Added to cart",
+    "shippingFree": "Free delivery across Morocco.",
+    "returns": "7 days to change your mind",
+    "soldOut": "Sold out"
   },
   "cart": {
     "title": "Your cart",
@@ -65,7 +112,31 @@
     "placeOrder": "Confirm order",
     "codNote": "You pay in cash when you receive your order.",
     "required": "This field is required.",
-    "orderIntro": "New order"
+    "orderIntro": "New order",
+    "delivery": "Delivery",
+    "free": "Free",
+    "sendError": "Your order could not be sent. Check your connection and try again.",
+    "privacyNote": "Your details are only used to process and deliver your order.",
+    "privacyLink": "Privacy",
+    "acceptTerms": "I accept the terms of sale.",
+    "readTerms": "Read the terms",
+    "termsRequired": "Tick the box to accept the terms of sale."
+  },
+  "order": {
+    "pendingTitle": "Last step: send your order",
+    "pendingWhatsapp": "WhatsApp has opened with your order details. Press Send in WhatsApp, then come back here to confirm.",
+    "pendingEmail": "Your email app has opened with your order details. Send the message, then come back here to confirm.",
+    "sentButton": "I have sent the message",
+    "openWhatsapp": "Open WhatsApp again",
+    "openEmail": "Open my email app again",
+    "backToCart": "Edit my cart",
+    "keptNote": "Your cart is kept until you confirm that the message was sent.",
+    "doneTitle": "Thank you for your order!",
+    "doneText": "We will call you to confirm the delivery. You pay in cash when you receive your order.",
+    "reference": "Reference",
+    "summary": "Your order",
+    "noneTitle": "No order in progress",
+    "termsAccepted": "I have accepted the terms of sale (7 days to change my mind):"
   },
   "contact": {
     "title": "Contact us",
@@ -80,6 +151,75 @@
     "sent": "Thank you! Your message has been prepared."
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "legal": "Legal information",
+    "terms": "Terms of sale",
+    "delivery": "Delivery and returns",
+    "privacy": "Privacy",
+    "notice": "Legal notice",
+    "cookies": "Manage cookies"
+  },
+  "legal": {
+    "missing": "[to complete]",
+    "updated": "Last updated:",
+    "freeDelivery": "free"
+  },
+  "cookies": {
+    "title": "Advertising cookies",
+    "text": "With your agreement, we use the Meta Pixel (Facebook and Instagram) to measure and adapt our ads. The site works the same way if you refuse.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "refuse": "Refuse"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist, or no longer exists. The piece you are looking for may be in the shop."
+  },
+  "seo": {
+    "productEnd": "Handmade. Delivery across Morocco, cash on delivery.",
+    "home": {
+      "title": "ANTIKA | Handmade Moroccan crafts from Fez",
+      "description": "Teapots, trays, decor and leather: new, handmade Moroccan pieces from the old medina of Fez. Delivery across Morocco."
+    },
+    "shop": {
+      "title": "Moroccan craft shop | ANTIKA",
+      "description": "All our handmade Moroccan pieces: teapots, trays and decor. Delivery across Morocco, cash on delivery."
+    },
+    "about": {
+      "title": "Our story | ANTIKA",
+      "description": "Two young people from Fez share the work of their city's artisans: handmade copper, silver and leather."
+    },
+    "contact": {
+      "title": "Contact | ANTIKA",
+      "description": "A question about a piece or an order? Contact ANTIKA, in Fez."
+    },
+    "cart": {
+      "title": "Your cart | ANTIKA",
+      "description": "Check your cart and confirm your order."
+    },
+    "order": {
+      "title": "Your order | ANTIKA",
+      "description": "The details of your order."
+    },
+    "terms": {
+      "title": "Terms of sale | ANTIKA",
+      "description": "Ordering, cash on delivery, 7-day right of withdrawal and legal guarantee at ANTIKA."
+    },
+    "delivery-returns": {
+      "title": "Delivery and returns | ANTIKA",
+      "description": "How we deliver in Morocco, and how to return a piece within 7 days if you change your mind."
+    },
+    "privacy": {
+      "title": "Privacy and cookies | ANTIKA",
+      "description": "The data we use, why, and your rights."
+    },
+    "legal-notice": {
+      "title": "Legal notice | ANTIKA",
+      "description": "Information about the ANTIKA website and its publisher."
+    },
+    "not-found": {
+      "title": "Page not found | ANTIKA",
+      "description": "This page does not exist."
+    }
   }
 }

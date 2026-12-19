@@ -1,15 +1,16 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Lang, SITE_CONFIG } from '../config/site.config';
-import { L10n } from '../data/products.data';
+import { L10n } from '../models/catalog.model';
 
 const STORAGE_KEY = 'saffra_lang';
 
 @Injectable({ providedIn: 'root' })
 export class I18n {
   private http = inject(HttpClient);
+  private location = inject(PlatformLocation);
   private doc = inject(DOCUMENT);
 
   readonly languages = SITE_CONFIG.languages;
@@ -17,7 +18,11 @@ export class I18n {
   readonly dir = computed(() => this.languages.find((l) => l.code === this.lang())?.dir ?? 'ltr');
   private dict = signal<Record<string, unknown>>({});
 
+  /** The address decides (/fr/…). Without one, use the last choice of the visitor. */
   private initialLang(): Lang {
+    const fromAddress = this.location.pathname.split('/')[1];
+    const known = SITE_CONFIG.languages.find((l) => l.code === fromAddress);
+    if (known) return known.code;
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
       if (saved && SITE_CONFIG.languages.some((l) => l.code === saved)) return saved;
@@ -30,15 +35,18 @@ export class I18n {
     await this.load(this.lang());
   }
 
-  async setLang(code: Lang): Promise<void> {
-    await this.load(code);
-    this.lang.set(code);
+  /** Called by the router when a page of this language opens. */
+  async use(code: Lang): Promise<true> {
+    if (code !== this.lang()) {
+      await this.load(code);
+      this.lang.set(code);
+    }
     try { localStorage.setItem(STORAGE_KEY, code); } catch { /* ignore */ }
-    this.applyDocument();
+    return true;
   }
 
   private async load(code: Lang): Promise<void> {
-    const data = await firstValueFrom(this.http.get<Record<string, unknown>>(`i18n/${code}.json`));
+    const data = await firstValueFrom(this.http.get<Record<string, unknown>>(`/i18n/${code}.json`));
     this.dict.set(data);
     this.applyDocument(code);
   }
@@ -68,6 +76,12 @@ export class I18n {
   /** Pick the current language from a localised object (products data). */
   tr(value: L10n): string {
     return value[this.lang()] ?? value[SITE_CONFIG.defaultLang];
+  }
+
+  /** e.g. "19 décembre 2026". */
+  date(iso: string): string {
+    const locale = { fr: 'fr-MA', en: 'en-GB', ar: 'ar-MA' }[this.lang()];
+    return new Date(iso).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
   }
 
   money(amount: number): string {

@@ -1,18 +1,27 @@
 <main class="site-main">
   <div class="container">
     @if (product(); as p) {
+      <nav class="breadcrumbs" [attr.aria-label]="i18n.t('common.breadcrumbs')">
+        <a [routerLink]="links.page('shop')">{{ i18n.t('nav.shop') }}</a>
+        @if (category(); as c) {
+          <a [routerLink]="links.category(c)">{{ i18n.tr(c.name) }}</a>
+        }
+        <span aria-current="page">{{ i18n.tr(p.name) }}</span>
+      </nav>
       <div class="product-page">
         <div class="gallery">
           <div class="gallery__main">
             <img [src]="p.images[active()]" [alt]="i18n.tr(p.name)" />
           </div>
-          <div class="gallery__thumbs">
-            @for (img of p.images; track img; let i = $index) {
-              <button type="button" [class.active]="i === active()" (click)="active.set(i)">
-                <img [src]="img" alt="" />
-              </button>
-            }
-          </div>
+          @if (p.images.length > 1) {
+            <div class="gallery__thumbs">
+              @for (img of p.images; track $index; let i = $index) {
+                <button type="button" [class.active]="i === active()" (click)="active.set(i)">
+                  <img [src]="img" alt="" />
+                </button>
+              }
+            </div>
+          }
         </div>
 
         <div class="summary">
@@ -28,12 +37,23 @@
               {{ i18n.money(p.price) }}
             }
           </p>
-          <p class="shipping-note">{{ i18n.t('product.shipping') }}</p>
-
-          <p class="rating">
-            <span class="stars" [style.--rating]="p.rating">★★★★★</span>
-            {{ p.reviews }} {{ i18n.t('common.reviews') }}
+          <p class="shipping-note">
+            {{
+              shipping
+                ? i18n.t('product.shipping', { price: i18n.money(shipping) })
+                : i18n.t('product.shippingFree')
+            }}
+            <a class="link" [routerLink]="links.page('delivery-returns')">{{
+              i18n.t('product.returns')
+            }}</a>
           </p>
+
+          @if (showReviews) {
+            <p class="rating">
+              <span class="stars" [style.--rating]="p.rating">★★★★★</span>
+              {{ p.reviews }} {{ i18n.t('common.reviews') }}
+            </p>
+          }
 
           @if (p.sizes?.length) {
             <div class="field">
@@ -65,13 +85,27 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="button add" (click)="add()">
-              {{ added() ? i18n.t('product.added') : i18n.t('product.addToCart') }}
+            <button
+              type="button"
+              class="button add"
+              [class.is-added]="added()"
+              [disabled]="p.soldOut"
+              (click)="add()"
+            >
+              {{
+                p.soldOut
+                  ? i18n.t('product.soldOut')
+                  : added()
+                    ? i18n.t('product.added')
+                    : i18n.t('product.addToCart')
+              }}
             </button>
-            <button type="button" class="button button--dark buy-now" (click)="buyNow()">
-              <span>{{ i18n.t('product.checkout') }}</span>
-              <span class="buy-now__sub">{{ i18n.t('product.cod') }}</span>
-            </button>
+            @if (!p.soldOut) {
+              <button type="button" class="button button--dark buy-now" (click)="buyNow()">
+                <span>{{ i18n.t('product.checkout') }}</span>
+                <span class="buy-now__sub">{{ i18n.t('product.cod') }}</span>
+              </button>
+            }
           </div>
 
           <p class="lead">{{ i18n.tr(p.short) }}</p>
@@ -93,13 +127,10 @@
         <h2 class="section__title">{{ i18n.t('product.suggestions') }}</h2>
         <ul class="products">
           @for (r of related(); track r.id) {
-            <li class="product-card"><app-product-card [product]="r" /></li>
+            <li class="product-card" appReveal><app-product-card [product]="r" /></li>
           }
         </ul>
       </section>
-    } @else {
-      <h1 class="page-title">{{ i18n.t('product.notFound') }}</h1>
-      <a class="button" routerLink="/shop">{{ i18n.t('cart.continue') }}</a>
     }
   </div>
 </main>

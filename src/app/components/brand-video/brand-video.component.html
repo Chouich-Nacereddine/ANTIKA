@@ -1,0 +1,33 @@
+<figure class="brand-video">
+  <div class="brand-video__frame">
+    <video
+      #video
+      src="/video/antika-artisans.mp4"
+      poster="/video/antika-artisans.webp"
+      width="720"
+      height="900"
+      preload="none"
+      loop
+      playsinline
+      [muted]="true"
+      [attr.aria-label]="i18n.t('story.videoLabel')"
+      (play)="playing.set(true)"
+      (pause)="playing.set(false)"
+    ></video>
+    <button
+      type="button"
+      class="brand-video__toggle"
+      (click)="toggle()"
+      [attr.aria-label]="i18n.t(playing() ? 'story.pause' : 'story.play')"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        @if (playing()) {
+          <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+        } @else {
+          <path d="M7 4l13 8-13 8z" />
+        }
+      </svg>
+    </button>
+  </div>
+  <figcaption>{{ i18n.t('story.videoNote') }}</figcaption>
+</figure>
